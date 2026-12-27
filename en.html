@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuraString — TAKLA-B AI Guitar × Keoola Kids' Practice Companion | aurastring.cloud</title>
+<meta name="description" content="AuraString: TAKLA-B, a generative-AI smart guitar that turns humming into music, and Keoola, an AI practice companion for children aged 3–6. Built by Chongqing Huanlian Meichuang Film & TV Culture Communication Co., Ltd. jointly with the TAKLA music brand. In beta preparation.">
+<link rel="canonical" href="https://aurastring.cloud/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://aurastring.cloud/">
+<link rel="alternate" hreflang="en" href="https://aurastring.cloud/en.html">
+<link rel="alternate" hreflang="x-default" href="https://aurastring.cloud/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AuraString — TAKLA-B AI Guitar × Keoola">
+<meta property="og:description" content="Hum it, and it plays it back. A companion agent that stands beside you, not across from you. In beta preparation.">
+<meta property="og:url" content="https://aurastring.cloud/en.html">
+<meta property="og:image" content="https://aurastring.cloud/assets/takla-b-orange-black.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230a0a0a%22/><text x=%2250%22 y=%2272%22 font-size=%2264%22 font-family=%22Georgia%22 fill=%22%23ff8a00%22 text-anchor=%22middle%22>A</text></svg>">
+<style>
+:root{--bg:#0a0a0a;--panel:#161310;--line:#3a2a1c;--text:#fff7ed;--muted:#d6c7b8;--dim:#b8a894;--orange:#ff6a00;--orange2:#ff8a00;--amber:#ffb25e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--amber)}:focus-visible{outline:3px solid var(--orange2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;background:rgba(10,10,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:.14em;color:var(--text);text-decoration:none}.logo span{color:var(--orange2)}
+.navlinks{display:flex;gap:16px;flex-wrap:wrap}.navlinks a{color:var(--muted);text-decoration:none;font-size:15px;padding:8px 2px}
+.hero{padding:56px 0 20px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.eyebrow{color:var(--orange2);letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:800}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:16px 0}
+h1 .hl{color:var(--orange2)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:14px 0}
+h2 .hl{color:var(--orange2)}
+.lead{color:var(--muted);font-size:18px;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:12px;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid transparent;font:inherit}
+.btn.primary{background:linear-gradient(90deg,var(--orange),#c2410c);color:#fff}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.status{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--amber);font-size:13px;letter-spacing:.06em}
+figure{margin:0}figure img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);display:block}
+figcaption{color:var(--dim);font-size:13px;margin-top:8px}
+section{padding:52px 0;border-top:1px solid #241a10}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
+.beta{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:680px}
+.beta label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.beta input,.beta select,.beta textarea{background:#0d0b09;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font:inherit;font-size:15px;width:100%}
+.beta input:focus,.beta select:focus,.beta textarea:focus{outline:2px solid var(--orange2);outline-offset:1px}
+.beta .hp{position:absolute;left:-9999px;opacity:0;height:0}
+.note{color:var(--dim);font-size:14px}
+footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--dim);font-size:14px}
+@media(max-width:820px){.hero,.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#top">AURA<span>STRING</span></a>
+  <div class="navlinks">
+    <a href="#takla">TAKLA-B</a><a href="#keoola">Keoola</a><a href="#agent">Companion</a>
+    <a href="#dengfeng">Dengfeng</a><a href="#company">Company</a><a href="#beta">Beta</a>
+    <a href="/" hreflang="zh-CN"><b>中文版</b></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <span class="status">In beta preparation · Concept images shown</span>
+    <h1>Hum it.<br><span class="hl">It plays it back.</span></h1>
+    <p class="lead">AuraString is a companion line for music: <b>TAKLA-B</b>, a generative-AI smart guitar for players and creators, and <b>Keoola</b>, an AI practice companion for a child's first instrument. One companion agent lives in both.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#beta">Apply for the beta</a>
+      <a class="btn ghost" href="#takla">Meet TAKLA-B</a>
+    </div>
+  </div>
+  <figure>
+    <img src="/assets/takla-b-orange-black.jpg" alt="TAKLA-B smart guitar in orange and black (concept image)" width="1024" height="585">
+    <figcaption>TAKLA-B · Orange-black · Concept image. Final appearance and specs follow the production version.</figcaption>
+  </figure>
+</header>
+
+<section id="takla">
+  <p class="eyebrow">AuraString Pro · TAKLA-B</p>
+  <h2>A guitar that catches the idea <span class="hl">the second it appears</span></h2>
+  <p class="lead">The moment an idea flashes is the precious one. TAKLA-B doesn't make you reach for your phone first — it catches the phrase on the spot and helps you grow it into music.</p>
+  <div class="split" style="margin-top:30px">
+    <div class="grid" style="margin-top:0">
+      <div class="card"><h3>Generative AI</h3><p>Hum a melody or strum a chord motif, and it generates fingerstyle tabs or a full band arrangement in real time.</p></div>
+      <div class="card"><h3>Hardware + software in one body</h3><p>Touchscreen, light strip and compute are built into the guitar. Fretboard lights and body lighting breathe with your playing.</p></div>
+      <div class="card"><h3>Emotional interaction</h3><p>Sensors read how you're playing. Stuck? It breaks the passage down. Low? It keeps you company. In flow? It matches your speed.</p></div>
+      <div class="card"><h3>The companion agent</h3><p>It remembers your style and chord preferences, practices and co-creates with you, and helps you find real players at your level to form a band.</p></div>
+    </div>
+    <figure>
+      <img src="/assets/takla-b-front.jpg" alt="TAKLA-B smart guitar, front view (concept image)" width="962" height="1024" loading="lazy">
+      <figcaption>TAKLA-B front view · Concept image. Six colourways are shown on the Chinese site.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="keoola">
+  <p class="eyebrow">Keoola · For ages 3–6</p>
+  <h2>It hears the notes. <span class="hl">It sees the little hands.</span></h2>
+  <p class="lead">Keoola's starter edition is made for children aged 3–6: an eye-friendly small screen that shows only what practice needs, a camera that recognises hand movements, a microphone that listens, and encouragement at every step. Call it, and it wakes up to practice together.</p>
+  <div class="grid">
+    <div class="card"><h3>Eye-friendly screen</h3><p>Only practice information, nothing competing for attention. Parents set the session length; when practice ends, it rests.</p></div>
+    <div class="card"><h3>Sees hands, hears pitch</h3><p>The camera recognises hand movements through a vision module; the microphone listens to pitch and rhythm. Corrections are gentle — praise first, then one small pointer.</p></div>
+    <div class="card"><h3>Offline wake-up</h3><p>Say its name and it wakes, fully offline, with a built-in metronome. No network needed to practice.</p></div>
+    <div class="card"><h3>20 starter songs</h3><p>Twenty beginner pieces matched to the practice path, from the first note to a complete song, in small steps with big wins.</p></div>
+    <div class="card"><h3>Only encouragement</h3><p>Positive words only, never negative feedback. A child's first memory of music should be a happy one.</p></div>
+    <div class="card"><h3>Safe by hardware</h3><p>Volume is hardware-limited to ≤ 85 dB. The camera is parent-controlled, practice data is not uploaded, and parents set usage time.</p></div>
+  </div>
+</section>
+
+<section id="agent">
+  <p class="eyebrow">The Companion Agent</p>
+  <h2>It stands <span class="hl">beside you</span>, not across from you</h2>
+  <p class="lead">The hardest part of learning an instrument was never technique — it's practicing alone, getting stuck alone, quitting alone. The AuraString agent is not a cold tool and not a strict teacher. It's a parallel companion: it catches your ideas, helps you reshape melodies, gently breaks down what you're stuck on, and sits with you through the bar you want to give up on.</p>
+  <div class="grid">
+    <div class="card"><h3>Inspiration partner</h3><p>Chords and hummed fragments don't get lost — it catches them, expands the motif and continues the progression.</p></div>
+    <div class="card"><h3>Co-creation teammate</h3><p>Stuck halfway through a song? It helps revise the melody and try arrangements, like the bandmate who always picks up your next line.</p></div>
+    <div class="card"><h3>Beginner coach</h3><p>Basics broken down to a pace you can follow. Mistakes are met with explanation, not criticism, and every bit of progress is noticed.</p></div>
+    <div class="card"><h3>From agent to real bandmates</h3><p>Agents match players by level and style first, then bring the humans together. Match first, meet second.</p></div>
+  </div>
+  <p class="lead" style="margin-top:26px">And meet <b>lala</b>, our brand IP — a snail girl with an orange geometric shell who carries her own little world and a guitar. She doesn't rush anyone: keep up, and you go far.</p>
+</section>
+
+<section id="dengfeng">
+  <p class="eyebrow">Dengfeng · Music show in preparation</p>
+  <h2>The agent is also <span class="hl">a band member</span></h2>
+  <p class="lead"><i>Dengfeng</i> ("Reach the Peak") is a music show we're preparing: amateur bands perform together with the AuraString agents living in their AI instruments. Line-ups are unlimited — many humans with many agents, or one person with one agent. The agent's role is unlimited too: it can play, arrange, improvise — and step to the front as the singer.</p>
+  <div class="grid">
+    <div class="card"><h3>Stage 1 · Debut</h3><p>Amateur bands introduce themselves with one song — big line-ups and one-person-one-agent duos alike.</p></div>
+    <div class="card"><h3>Stage 2 · Blind auditions</h3><p>Mentors hear the sound before they see the band, and turn for the ones they want on their team.</p></div>
+    <div class="card"><h3>Stage 3 · Team battles</h3><p>Teams face off; human performance and agent co-creation are heard together.</p></div>
+    <div class="card"><h3>Stage 4 · Revival &amp; the peak</h3><p>Eliminated bands get a way back — reshuffle the line-up, even let the agent sing this time, and climb again.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">In preparation. Format details and broadcast information follow official announcements.</p>
+</section>
+
+<section id="company">
+  <p class="eyebrow">About us</p>
+  <h2>Built by filmmakers, <span class="hl">for companionship</span></h2>
+  <p class="lead">AuraString is built by <b>Chongqing Huanlian Meichuang Film &amp; TV Culture Communication Co., Ltd.</b> (重庆环联美创影视文化传播有限公司) jointly with the <b>TAKLA music brand</b>, in Chongqing, China. We come from film and content creation, and we know what moves people in a song or a film is companionship and co-creation. AuraString puts that companionship into everyday practice — for every guitarist, and every child.</p>
+  <p class="lead">We believe AI's best place in music is not centre stage. It's the empty piano stool beside you.</p>
+  <div class="grid">
+    <div class="card"><h3>Company</h3><p>Chongqing Huanlian Meichuang Film &amp; TV Culture Communication Co., Ltd. · Chongqing, China</p></div>
+    <div class="card"><h3>Product lines</h3><p>TAKLA-B AI agent guitar series · Keoola instrument AI practice companion</p></div>
+    <div class="card"><h3>Status</h3><p>Both lines are in beta preparation. Prices, launch dates and final specs are not yet announced.</p></div>
+    <div class="card"><h3>Contact</h3><p><a href="mailto:hello@aurastring.cloud">hello@aurastring.cloud</a></p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Before you ask</h2>
+  <details><summary>Can I buy one now? What does it cost?</summary><p>Not yet. TAKLA-B and Keoola are both in beta preparation; pricing and launch timing are unannounced and follow official announcements. Apply below and we'll notify you first when the beta opens.</p></details>
+  <details><summary>Are the images and videos real products?</summary><p>Product images are concept images and videos are concept demonstrations showing design direction. Final appearance, colours and configuration follow the production version; each is labelled on the Chinese site.</p></details>
+  <details><summary>What age is Keoola for?</summary><p>The starter edition is for ages 3–6, with an eye-friendly screen, camera hand recognition, microphone listening, offline wake-up and 20 starter songs. Supported instruments follow official announcements.</p></details>
+  <details><summary>How are children's privacy and hearing protected?</summary><p>The camera recognises hand movements only, is parent-controlled, and practice data is not uploaded. Volume is hardware-limited to ≤ 85 dB, and feedback is encouragement only.</p></details>
+  <details><summary>How do AuraString, TAKLA-B, Keoola and lala relate?</summary><p>AuraString is the brand. TAKLA-B is the smart guitar series, Keoola the children's practice companion, lala the brand IP, and the companion agent lives in both product lines. Dengfeng is the music show in preparation where agents perform as band members, even as lead singers.</p></details>
+</section>
+
+<section id="beta">
+  <p class="eyebrow">Beta application</p>
+  <h2>Be in the <span class="hl">first batch</span></h2>
+  <p class="lead">Tell us which line you're interested in. When the beta opens, applicants are notified in application order. No dates or places are promised in advance.</p>
+  <form class="beta" id="betaForm" novalidate style="margin-top:26px">
+    <label>Your name *<input name="name" type="text" autocomplete="name" required placeholder="How should we address you?"></label>
+    <label>Your email *<input name="email" type="email" autocomplete="email" required placeholder="We reply to this address"></label>
+    <label>I'm interested in
+      <select name="interest">
+        <option>TAKLA-B AI agent guitar</option>
+        <option>Keoola kids' practice companion (starter edition)</option>
+        <option>The AuraString companion agent</option>
+        <option>All of it</option>
+      </select>
+    </label>
+    <label>Your stage
+      <select name="level">
+        <option>Guitar beginner (0–1 year)</option>
+        <option>Guitar intermediate (1–3 years)</option>
+        <option>Guitar experienced (3+ years)</option>
+        <option>Creating / forming a band</option>
+        <option>Parent, for a child aged 3–6</option>
+      </select>
+    </label>
+    <label>What would you love AuraString to do with you?
+      <textarea name="msg" rows="3" placeholder="e.g. Turn my humming into an arrangement / Help my child finish a first song"></textarea>
+    </label>
+    <input class="hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn primary" type="submit" id="betaSubmit">Apply for the beta</button>
+    <p class="note" id="betaStatus" role="status" aria-live="polite"></p>
+    <p class="note">Your details are only used for beta contact and batch confirmation, forwarded to our mailbox via FormSubmit. Prefer email? Write to <a href="mailto:hello@aurastring.cloud">hello@aurastring.cloud</a>.</p>
+  </form>
+</section>
+
+<footer>
+  <p>© Chongqing Huanlian Meichuang Film &amp; TV Culture Communication Co., Ltd. · Chongqing, China</p>
+  <p><a href="mailto:hello@aurastring.cloud">hello@aurastring.cloud</a> · aurastring.cloud · <a href="/" hreflang="zh-CN">中文版</a></p>
+  <p>Also from us: <a href="https://director.timstory.dpdns.org/">Director's Desk 导演台</a> · <a href="https://timstory.dpdns.org/">Timstory</a> · <a href="https://timcars.dpdns.org/">Timcars dealer supply</a></p>
+</footer>
+</div>
+<script>
+document.getElementById("betaForm").addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target,st=document.getElementById("betaStatus"),btn=document.getElementById("betaSubmit");
+  var name=f.name.value.trim(),email=f.email.value.trim();
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){st.textContent="Please add your name and a valid email so we can reply.";return;}
+  btn.disabled=true;btn.textContent="Sending...";st.textContent="";
+  fetch("https://formsubmit.co/ajax/hello@aurastring.cloud",{method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({_subject:"AuraString beta application (EN)",_template:"table",_honey:f._honey.value,
+      "Name":name,"Email":email,"Interested in":f.interest.value,"Stage":f.level.value,
+      "Message":f.msg.value.trim()||"(not given)",email:email})})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(){st.textContent="Application sent. We'll reply to your email to confirm.";f.reset();})
+  .catch(function(){st.textContent="Sending failed - please email hello@aurastring.cloud instead.";})
+  .finally(function(){btn.disabled=false;btn.textContent="Apply for the beta";});
+});
+</script>
+</body>
+</html>

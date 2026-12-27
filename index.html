@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="灵弦 AuraString 双产品线：TAKLA-B 系列 AI 智能体吉他，所思即所奏；Keoola 乐器 AI 陪练，为 3–6 岁孩子护眼小屏启蒙，摄像头识别手部动作陪练。灵弦 AuraString 由重庆环联美创影视文化传播有限公司联合TAKLA音乐品牌打造。">
 <link rel="canonical" href="https://aurastring.cloud/">
+<link rel="alternate" hreflang="zh-CN" href="https://aurastring.cloud/">
+<link rel="alternate" hreflang="en" href="https://aurastring.cloud/en.html">
+<link rel="alternate" hreflang="x-default" href="https://aurastring.cloud/">
 <meta name="theme-color" content="#0a0806">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="灵弦 AuraString">
@@ -1028,10 +1031,13 @@ input[aria-invalid=true]{border-color:#ff5a4d;outline:1px solid #ff5a4d}
 
     <form class="beta" id="beta" novalidate>
       <h3>申请内测</h3>
-      <p>告诉我们你对哪条产品线感兴趣。提交后会打开你的邮箱应用，确认发送即可；发送后我们收到申请会回复确认。</p>
+      <p>告诉我们你对哪条产品线感兴趣。点提交即可，申请会直接发到我们的邮箱；我们收到后会回复确认。</p>
       <p class="form-error" id="formError" role="alert"></p>
       <label>你的称呼 <span class="req" aria-hidden="true">*</span>
         <input name="name" type="text" placeholder="怎么称呼你" autocomplete="name" required aria-required="true">
+      </label>
+      <label>你的邮箱 <span class="req" aria-hidden="true">*</span>
+        <input name="email" type="email" placeholder="我们回复确认用这个邮箱" autocomplete="email" required aria-required="true">
       </label>
       <label>手机号 / 微信号（选填）
         <input name="contact" type="text" placeholder="方便我们确认内测批次时联系你" autocomplete="tel" inputmode="text">
@@ -1057,16 +1063,16 @@ input[aria-invalid=true]{border-color:#ff5a4d;outline:1px solid #ff5a4d}
       <label>你最希望灵弦陪你做什么？
         <textarea name="msg" placeholder="例如：接住我的哼唱变成伴奏 / 陪孩子把第一首曲子弹完 / 帮我找琴友组队"></textarea>
       </label>
-      <button class="btn" type="submit">用邮箱发送申请</button>
+      <button class="btn" type="submit" id="betaSubmit">提交内测申请</button>
       <div class="form-ok" id="formOk" role="status" aria-live="polite">
-        <b>已为你打开邮箱应用。</b>请在邮箱里点「发送」，申请才算提交成功；我们收到后会回复确认。
-        若邮箱没有打开，可复制申请内容后手动发到 hello@aurastring.cloud。
+        <b id="formOkTitle">申请已提交。</b><span id="formOkText">我们收到后会通过你留的邮箱回复确认。</span>
+        若提交失败，可复制申请内容后手动发到 hello@aurastring.cloud。
         <div class="acts">
           <button class="btn ghost" type="button" id="copyApply">复制申请内容</button>
           <a class="btn ghost" href="#faq">看内测三步</a>
         </div>
       </div>
-      <p class="privacy">隐私说明：你填写的内容只用于内测联系与批次确认，不会出售或用于无关营销。本页不保存表单内容，发送经你自己的邮箱完成；如需删除已发送的申请信息，写信至 hello@aurastring.cloud 即可。</p>
+      <p class="privacy">隐私说明：你填写的内容只用于内测联系与批次确认，不会出售或用于无关营销。表单经 FormSubmit 服务转发到我们的邮箱，本页不保存表单内容；如需删除已发送的申请信息，写信至 hello@aurastring.cloud 即可。</p>
       <p class="mail-note">或直接写信至 <a href="mailto:hello@aurastring.cloud?subject=%E7%81%B5%E5%BC%A6%20AuraString%20%E5%86%85%E6%B5%8B%E7%94%B3%E8%AF%B7">hello@aurastring.cloud</a></p>
     </form>
   </div>
@@ -1081,7 +1087,7 @@ input[aria-invalid=true]{border-color:#ff5a4d;outline:1px solid #ff5a4d}
     </div>
     <div>
       <p>© 重庆环联美创影视文化传播有限公司 · 重庆</p>
-      <p><a href="mailto:hello@aurastring.cloud">hello@aurastring.cloud</a> · aurastring.cloud</p>
+      <p><a href="mailto:hello@aurastring.cloud">hello@aurastring.cloud</a> · aurastring.cloud · <a href="/en.html" hreflang="en">English</a></p>
       <p>公司旗下：<a href="https://director.timstory.dpdns.org/">我的故事·导演台</a> · <a href="https://timstory.dpdns.org/">Timstory</a> · <a href="https://timcars.dpdns.org/">Timcars 外贸</a></p>
     </div>
   </div>
@@ -1211,31 +1217,53 @@ document.querySelectorAll(".toggle button").forEach(function(btn){
   });
 });
 
-// ---- 内测申请：校验 + mailto + 回执提示 ----
+// ---- 内测申请：校验 + FormSubmit 提交 + mailto/复制兜底 ----
 var betaForm=document.getElementById("beta"),formError=document.getElementById("formError"),
     formOk=document.getElementById("formOk"),lastApplyText="";
 betaForm.addEventListener("submit",function(e){
   e.preventDefault();
-  var f=betaForm,name=f.name.value.trim(),contact=f.contact.value.trim();
+  var f=betaForm,name=f.name.value.trim(),email=f.email.value.trim(),contact=f.contact.value.trim();
   var problems=[];
-  f.name.removeAttribute("aria-invalid");f.contact.removeAttribute("aria-invalid");
+  f.name.removeAttribute("aria-invalid");f.email.removeAttribute("aria-invalid");f.contact.removeAttribute("aria-invalid");
   if(!name){problems.push("请填写你的称呼");f.name.setAttribute("aria-invalid","true");}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){problems.push("请填写有效的邮箱，我们靠它回复你");f.email.setAttribute("aria-invalid","true");}
   if(contact&&contact.length<5){problems.push("手机号 / 微信号看起来太短，可改对或留空");f.contact.setAttribute("aria-invalid","true");}
   if(problems.length){
     formError.textContent=problems.join("；")+"。";
     formError.classList.add("show");
     formOk.classList.remove("show");
-    (f.name.getAttribute("aria-invalid")?f.name:f.contact).focus();
+    (f.name.getAttribute("aria-invalid")?f.name:(f.email.getAttribute("aria-invalid")?f.email:f.contact)).focus();
     return;
   }
   formError.classList.remove("show");
   var subject="灵弦 AuraString 内测申请";
-  var body="称呼："+name+"\n手机号/微信："+(contact||"（未填，请邮件回复）")+"\n感兴趣的产品："+f.interest.value+"\n阶段："+f.level.value+"\n希望灵弦陪我："+(f.msg.value.trim()||"（未填）");
+  var body="称呼："+name+"\n邮箱："+email+"\n手机号/微信："+(contact||"（未填）")+"\n感兴趣的产品："+f.interest.value+"\n阶段："+f.level.value+"\n希望灵弦陪我："+(f.msg.value.trim()||"（未填）");
   lastApplyText="主题："+subject+"\n收件人：hello@aurastring.cloud\n\n"+body;
-  formOk.classList.add("show");
-  var mail=document.createElement("a");
-  mail.href="mailto:hello@aurastring.cloud?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-  document.body.appendChild(mail);mail.click();document.body.removeChild(mail);
+  var btn=document.getElementById("betaSubmit");
+  btn.disabled=true;btn.textContent="提交中…";
+  function fallback(){
+    btn.disabled=false;btn.textContent="提交内测申请";
+    document.getElementById("formOkTitle").textContent="在线提交没成功，已为你打开邮箱应用。";
+    document.getElementById("formOkText").textContent="请在邮箱里点「发送」，申请才算提交；或复制申请内容手动发到 hello@aurastring.cloud。";
+    formOk.classList.add("show");
+    var mail=document.createElement("a");
+    mail.href="mailto:hello@aurastring.cloud?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    document.body.appendChild(mail);mail.click();document.body.removeChild(mail);
+  }
+  fetch("https://formsubmit.co/ajax/hello@aurastring.cloud",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({_subject:subject,_template:"table",_honey:"",
+      "称呼":name,"邮箱":email,"手机号/微信":contact||"（未填）",
+      "感兴趣的产品":f.interest.value,"阶段":f.level.value,
+      "希望灵弦陪我":f.msg.value.trim()||"（未填）",email:email})
+  }).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(){
+      btn.disabled=false;btn.textContent="提交内测申请";
+      document.getElementById("formOkTitle").textContent="申请已提交。";
+      document.getElementById("formOkText").textContent="我们收到后会通过你留的邮箱回复确认。";
+      formOk.classList.add("show");
+    }).catch(fallback);
 });
 document.getElementById("copyApply").addEventListener("click",function(){
   var btn=this;
